@@ -594,7 +594,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1944</context>
+          <context context-type="linenumber">1955</context>
         </context-group>
         <target>OpenID Connect</target>
       </trans-unit>
@@ -606,7 +606,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1950</context>
+          <context context-type="linenumber">1961</context>
         </context-group>
         <target>Egyszeri bejelentkezés (SSO) beállítása külső hitelesítő alkalmazásokkal, például Authentikkal vagy Autheliával</target>
       </trans-unit>
@@ -1426,7 +1426,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">217</context>
+          <context context-type="linenumber">241</context>
         </context-group>
         <target>Duplikátumok</target>
       </trans-unit>
@@ -1454,7 +1454,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2104</context>
+          <context context-type="linenumber">2115</context>
         </context-group>
         <target>Bővítmények</target>
       </trans-unit>
@@ -1466,15 +1466,15 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2113</context>
+          <context context-type="linenumber">2124</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">264</context>
+          <context context-type="linenumber">288</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.html</context>
-          <context context-type="linenumber">65,66</context>
+          <context context-type="linenumber">70,71</context>
         </context-group>
         <target>Feltöltés</target>
       </trans-unit>
@@ -1618,11 +1618,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1961</context>
+          <context context-type="linenumber">1972</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1973</context>
+          <context context-type="linenumber">1984</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/settings/template/template.component.html</context>
@@ -3526,27 +3526,43 @@
         </context-group>
         <target>Bekapcsolja a bejelentkezéses felhasználókezelést, hogy jelszóval védje a galériát.</target>
       </trans-unit>
-      <trans-unit id="6609079253925902817" datatype="html">
-        <source>Default user right</source>
+      <trans-unit id="5636809336618451425" datatype="html">
+        <source>Browsing without login</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1932</context>
+          <context context-type="linenumber">1933</context>
         </context-group>
-        <target>Alapértelmezett felhasználó joga</target>
+        <target>Böngészés belépés nélkül</target>
       </trans-unit>
-      <trans-unit id="8265334008597043132" datatype="html">
-        <source>Default user right when password protection is disabled.</source>
+      <trans-unit id="8384572724517700940" datatype="html">
+        <source>Visitors can browse the gallery without login, with the default user right (at most User). Users log in to get their own right.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
           <context context-type="linenumber">1937</context>
         </context-group>
-        <target>Alapértelmezett felhasználó joga, ha a jelszavas védelem ki van kapcsolva.</target>
+        <target>A látogatók belépés nélkül böngészhetik a galériát, az alapértelmezett felhasználói joggal (legfeljebb Felhasználó). A felhasználók belépnek, hogy a saját jogukat kapják.</target>
+      </trans-unit>
+      <trans-unit id="6609079253925902817" datatype="html">
+        <source>Default user right</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
+          <context context-type="linenumber">1943</context>
+        </context-group>
+        <target>Alapértelmezett felhasználó joga</target>
+      </trans-unit>
+      <trans-unit id="401589338591883519" datatype="html">
+        <source>Default user right when password protection is disabled, or of visitors browsing without login (at most User for them).</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
+          <context context-type="linenumber">1948</context>
+        </context-group>
+        <target>Alapértelmezett felhasználói jog, ha a jelszavas védelem ki van kapcsolva, vagy a belépés nélkül böngésző látogatóké (nekik legfeljebb Felhasználó).</target>
       </trans-unit>
       <trans-unit id="54624420923048382" datatype="html">
         <source>Minimum user role</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1981</context>
+          <context context-type="linenumber">1992</context>
         </context-group>
         <target>Minimum felhasználói szerepkör</target>
       </trans-unit>
@@ -3554,7 +3570,7 @@
         <source>Minimum user role to enable file upload.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1985</context>
+          <context context-type="linenumber">1996</context>
         </context-group>
         <target>Minimum felhasználói szerepkör a fájlfeltöltés engedélyezéséhez.</target>
       </trans-unit>
@@ -3562,7 +3578,7 @@
         <source>Require uploader.pg2conf</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1992</context>
+          <context context-type="linenumber">2003</context>
         </context-group>
         <target>uploader.pg2conf fájl megkövetelése</target>
       </trans-unit>
@@ -3570,7 +3586,7 @@
         <source>Only enable upload in folder where an ".uploader.pg2conf" is present in the folder.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">1994</context>
+          <context context-type="linenumber">2005</context>
         </context-group>
         <target>Csak olyan mappában engedélyezi a feltöltést, amelyben van ".uploader.pg2conf" fájl.</target>
       </trans-unit>
@@ -3578,7 +3594,7 @@
         <source>Maximum file size</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2001</context>
+          <context context-type="linenumber">2012</context>
         </context-group>
         <target>Maximális fájlméret</target>
       </trans-unit>
@@ -3586,7 +3602,7 @@
         <source>Larger files are not uploaded. A reverse proxy in front of the gallery has its own limit (e.g. client_max_body_size of nginx): set it at least this high.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2006</context>
+          <context context-type="linenumber">2017</context>
         </context-group>
         <target>A nagyobb fájlok nem töltődnek fel. A galéria előtti reverse proxynak saját korlátja van (pl. az nginx client_max_body_size beállítása): ezt állítsd legalább ilyen magasra.</target>
       </trans-unit>
@@ -3594,7 +3610,7 @@
         <source>Blocked extensions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2014</context>
+          <context context-type="linenumber">2025</context>
         </context-group>
         <target>Tiltott kiterjesztések</target>
       </trans-unit>
@@ -3602,7 +3618,7 @@
         <source>Files with these extensions cannot be uploaded, even if they are supported. *.pg2conf files control sorting, saved searches and upload permission of a folder, *.svg files can contain scripts.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2017</context>
+          <context context-type="linenumber">2028</context>
         </context-group>
         <target>Az ilyen kiterjesztésű fájlok nem tölthetők fel, még ha támogatottak is. A *.pg2conf fájlok egy mappa rendezését, mentett kereséseit és feltöltési jogát vezérlik, a *.svg fájlok pedig szkripteket tartalmazhatnak.</target>
       </trans-unit>
@@ -3610,7 +3626,7 @@
         <source>Gallery</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2034</context>
+          <context context-type="linenumber">2045</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/EnumTranslations.ts</context>
@@ -3622,7 +3638,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">166</context>
+          <context context-type="linenumber">189</context>
         </context-group>
         <target>Képek</target>
       </trans-unit>
@@ -3630,7 +3646,7 @@
         <source>Album</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2049</context>
+          <context context-type="linenumber">2060</context>
         </context-group>
         <target>Album</target>
       </trans-unit>
@@ -3638,7 +3654,7 @@
         <source>Search</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2062</context>
+          <context context-type="linenumber">2073</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/EnumTranslations.ts</context>
@@ -3670,7 +3686,7 @@
         <source>Map</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2074</context>
+          <context context-type="linenumber">2085</context>
         </context-group>
         <target>Térkép</target>
       </trans-unit>
@@ -3678,7 +3694,7 @@
         <source>Faces</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2083</context>
+          <context context-type="linenumber">2094</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/EnumTranslations.ts</context>
@@ -3702,7 +3718,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">156</context>
+          <context context-type="linenumber">179</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/filter/filter.service.ts</context>
@@ -3714,7 +3730,7 @@
         <source>Random photo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2092</context>
+          <context context-type="linenumber">2103</context>
         </context-group>
         <target>Véletlen kép</target>
       </trans-unit>
@@ -3722,7 +3738,7 @@
         <source>This feature enables you to generate 'random photo' urls. That URL returns a photo random selected from your gallery. You can use the url with 3rd party application like random changing desktop background. Note: With the current implementation, random link also requires login.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/common/config/public/ClientConfig.ts</context>
-          <context context-type="linenumber">2096</context>
+          <context context-type="linenumber">2107</context>
         </context-group>
         <target>Ezzel a funkcióval „véletlen fotó” URL-eket hozhatsz létre. Az URL egy véletlenszerűen kiválasztott fotót ad vissza a galériából. Harmadik féltől származó alkalmazásokkal is használhatod, pl. véletlenszerűen változó asztali háttérképhez. Megjegyzés: a jelenlegi megvalósításban a véletlen link is bejelentkezést igényel.</target>
       </trans-unit>
@@ -4058,7 +4074,7 @@
         <source>Only admins can open the admin page.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/model/network/helper/auth.guard.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">35</context>
         </context-group>
         <target>Csak adminisztrátorok nyithatják meg az admin oldalt.</target>
       </trans-unit>
@@ -4413,7 +4429,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">147</context>
+          <context context-type="linenumber">170</context>
         </context-group>
         <target>Albumok</target>
       </trans-unit>
@@ -4869,7 +4885,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">286</context>
+          <context context-type="linenumber">310</context>
         </context-group>
         <target>Névjegy</target>
       </trans-unit>
@@ -5210,7 +5226,7 @@
         <source> Take me back to safety </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/error/error.component.html</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">16</context>
         </context-group>
         <target> Vigyél vissza biztonságba </target>
       </trans-unit>
@@ -5702,11 +5718,35 @@
         </context-group>
         <target>csökkenő</target>
       </trans-unit>
+      <trans-unit id="3797778920049399855" datatype="html">
+        <source>Logout</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
+          <context context-type="linenumber">324</context>
+        </context-group>
+        <target>Kijelentkezés</target>
+      </trans-unit>
+      <trans-unit id="2454050363478003966" datatype="html">
+        <source>Login</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
+          <context context-type="linenumber">317</context>
+        </context-group>
+        <target>Belépés</target>
+      </trans-unit>
       <trans-unit id="413116577994876478" datatype="html">
         <source>Light</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">124</context>
+          <context context-type="linenumber">147</context>
         </context-group>
         <target>Világos</target>
       </trans-unit>
@@ -5714,7 +5754,7 @@
         <source>Dark</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">128</context>
+          <context context-type="linenumber">151</context>
         </context-group>
         <target>Sötét</target>
       </trans-unit>
@@ -5722,7 +5762,7 @@
         <source>Auto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">133</context>
+          <context context-type="linenumber">156</context>
         </context-group>
         <target>Automatikus</target>
       </trans-unit>
@@ -5730,27 +5770,31 @@
         <source>Tools</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">229</context>
         </context-group>
         <target>Eszközök</target>
       </trans-unit>
-      <trans-unit id="7990544842257386570" datatype="html">
-        <source>key: c</source>
+      <trans-unit id="3555408543690714464" datatype="html">
+        <source>Lists the photos and videos that seem to be in the gallery twice (same name and size, or same date and size)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">223</context>
+          <context context-type="linenumber">239</context>
         </context-group>
+        <target>Listázza azokat a fotókat és videókat, amelyek látszólag kétszer szerepelnek a galériában (azonos név és méret, vagy azonos dátum és méret)</target>
+      </trans-unit>
+      <trans-unit id="6759750608003000633" datatype="html">
+        <source>Keeps the top bar visible while scrolling (key: c)</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/frontend/app/ui/gallery/lightbox/controls/controls.lightbox.gallery.component.html</context>
-          <context context-type="linenumber">129</context>
+          <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
+          <context context-type="linenumber">247</context>
         </context-group>
-        <target>gyorsgomb: c</target>
+        <target>Görgetéskor láthatóan tartja a felső sávot (billentyű: c)</target>
       </trans-unit>
       <trans-unit id="2897959497810772660" datatype="html">
         <source>Fix navbar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">223,224</context>
+          <context context-type="linenumber">247,248</context>
         </context-group>
         <target>Navigációs sáv rögzítése</target>
       </trans-unit>
@@ -5758,7 +5802,7 @@
         <source>Automatically shows new photos and videos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">236</context>
+          <context context-type="linenumber">260</context>
         </context-group>
         <target>Automatikusan megjeleníti az új fotókat és videókat</target>
       </trans-unit>
@@ -5766,11 +5810,11 @@
         <source>Auto update gallery</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">237,238</context>
+          <context context-type="linenumber">261,262</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">51,52</context>
+          <context context-type="linenumber">52,53</context>
         </context-group>
         <target>Galéria automatikus frissítése</target>
       </trans-unit>
@@ -5778,17 +5822,9 @@
         <source>Settings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">278</context>
+          <context context-type="linenumber">302</context>
         </context-group>
         <target>Beállítások</target>
-      </trans-unit>
-      <trans-unit id="3797778920049399855" datatype="html">
-        <source>Logout</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/frontend/app/ui/frame/frame.component.html</context>
-          <context context-type="linenumber">293</context>
-        </context-group>
-        <target>Kijelentkezés</target>
       </trans-unit>
       <trans-unit id="7436975022198908854" datatype="html">
         <source>Unknown server error</source>
@@ -5970,7 +6006,7 @@
         <source>Retry</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.html</context>
-          <context context-type="linenumber">51,52</context>
+          <context context-type="linenumber">56,57</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/settings/extension-installer/extension-installer.component.html</context>
@@ -5986,7 +6022,7 @@
         <source> Too many results to show. Refine your search. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.html</context>
-          <context context-type="linenumber">78,79</context>
+          <context context-type="linenumber">83,84</context>
         </context-group>
         <target> Túl sok az eredmény a megjelenítéshez. Pontosítsd a keresést. </target>
       </trans-unit>
@@ -5994,7 +6030,7 @@
         <source>Search for "<x id="QUERY" equiv-text="query"/>" matched nothing.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.ts</context>
-          <context context-type="linenumber">131</context>
+          <context context-type="linenumber">137</context>
         </context-group>
         <target>A(z) „<x id="QUERY" equiv-text="query"/>” keresésnek nincs találata.</target>
       </trans-unit>
@@ -6002,7 +6038,7 @@
         <source>Check the spelling or try fewer words.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">138</context>
         </context-group>
         <target>Ellenőrizd a helyesírást, vagy próbáld kevesebb szóval.</target>
       </trans-unit>
@@ -6010,11 +6046,11 @@
         <source>This folder is empty.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">147</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.ts</context>
-          <context context-type="linenumber">146</context>
+          <context context-type="linenumber">152</context>
         </context-group>
         <target>Ez a mappa üres.</target>
       </trans-unit>
@@ -6022,7 +6058,7 @@
         <source>Upload some photos: drop them here or use the button below.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/gallery.component.ts</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">148</context>
         </context-group>
         <target>Tölts fel néhány fotót: húzd ide őket, vagy használd a lenti gombot.</target>
       </trans-unit>
@@ -6125,6 +6161,14 @@
           <context context-type="linenumber">115,116</context>
         </context-group>
         <target>Vetítési sebesség:</target>
+      </trans-unit>
+      <trans-unit id="7990544842257386570" datatype="html">
+        <source>key: c</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/gallery/lightbox/controls/controls.lightbox.gallery.component.html</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+        <target>gyorsgomb: c</target>
       </trans-unit>
       <trans-unit id="3118381885529786097" datatype="html">
         <source>key: a</source>
@@ -6734,11 +6778,19 @@
         </context-group>
         <target>gyorsgomb: alt + fel</target>
       </trans-unit>
+      <trans-unit id="9108230624479162874" datatype="html">
+        <source>Creates a link that plays this folder or search as a full screen slideshow, e.g. for a digital photo frame</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+        <target>Létrehoz egy linket, amely teljes képernyős diavetítésként játssza le ezt a mappát vagy keresést, pl. digitális képkerethez</target>
+      </trans-unit>
       <trans-unit id="8695206401989658778" datatype="html">
         <source>Photo frame link</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">3</context>
+          <context context-type="linenumber">4</context>
         </context-group>
         <target>Képkeret link</target>
       </trans-unit>
@@ -6746,7 +6798,7 @@
         <source>Photo frame link creator</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">10,11</context>
+          <context context-type="linenumber">11,12</context>
         </context-group>
         <target>Képkeret link készítő</target>
       </trans-unit>
@@ -6754,11 +6806,11 @@
         <source>Copy </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">30</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/random-query-builder/random-query-builder.gallery.component.html</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">30</context>
         </context-group>
         <target>Másolás </target>
       </trans-unit>
@@ -6766,7 +6818,7 @@
         <source>Loop slideshow</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">73,74</context>
+          <context context-type="linenumber">74,75</context>
         </context-group>
         <target>Diavetítés ismétlése</target>
       </trans-unit>
@@ -6774,7 +6826,7 @@
         <source>Show captions always</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">85,86</context>
+          <context context-type="linenumber">86,87</context>
         </context-group>
         <target>Képaláírások mindig látszanak</target>
       </trans-unit>
@@ -6782,7 +6834,7 @@
         <source>Hide controls</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">97,98</context>
+          <context context-type="linenumber">98,99</context>
         </context-group>
         <target>Vezérlők elrejtése</target>
       </trans-unit>
@@ -6790,7 +6842,7 @@
         <source>Slideshow speed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">109,110</context>
+          <context context-type="linenumber">110,111</context>
         </context-group>
         <target>Vetítési sebesség</target>
       </trans-unit>
@@ -6798,7 +6850,7 @@
         <source>Top-left title(s)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">130,131</context>
+          <context context-type="linenumber">131,132</context>
         </context-group>
         <target>Bal felső cím(ek)</target>
       </trans-unit>
@@ -6806,7 +6858,7 @@
         <source>Top-left subtitle(s)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">150,151</context>
+          <context context-type="linenumber">151,152</context>
         </context-group>
         <target>Bal felső alcím(ek)</target>
       </trans-unit>
@@ -6814,7 +6866,7 @@
         <source>Bottom-left title(s)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">170,171</context>
+          <context context-type="linenumber">171,172</context>
         </context-group>
         <target>Bal alsó főfelirat(ok)</target>
       </trans-unit>
@@ -6822,7 +6874,7 @@
         <source>Bottom-left subtitle(s)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">190,191</context>
+          <context context-type="linenumber">191,192</context>
         </context-group>
         <target>Bal alsó alfelirat(ok)</target>
       </trans-unit>
@@ -6830,7 +6882,7 @@
         <source>Autoplay is always enabled for photo frames.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/photo-frame-builder/photo-frame-builder.gallery.component.html</context>
-          <context context-type="linenumber">208,209</context>
+          <context context-type="linenumber">209,210</context>
         </context-group>
         <target>Képkeretnél az automatikus lejátszás mindig be van kapcsolva.</target>
       </trans-unit>
@@ -6846,11 +6898,19 @@
         </context-group>
         <target>Az URL a vágólapra lett másolva</target>
       </trans-unit>
+      <trans-unit id="1532540043240282274" datatype="html">
+        <source>Creates a link that shows another random photo of this folder or search at each opening, e.g. for a wallpaper or a web page</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/gallery/random-query-builder/random-query-builder.gallery.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+        <target>Létrehoz egy linket, amely minden megnyitáskor egy másik véletlen fotót mutat ebből a mappából vagy keresésből, pl. háttérképhez vagy weboldalhoz</target>
+      </trans-unit>
       <trans-unit id="3445823735428564189" datatype="html">
         <source>Random link</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/random-query-builder/random-query-builder.gallery.component.html</context>
-          <context context-type="linenumber">3</context>
+          <context context-type="linenumber">4</context>
         </context-group>
         <target>Véletlen link</target>
       </trans-unit>
@@ -6858,9 +6918,33 @@
         <source>Random Link creator</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/gallery/random-query-builder/random-query-builder.gallery.component.html</context>
-          <context context-type="linenumber">10,11</context>
+          <context context-type="linenumber">11,12</context>
         </context-group>
         <target>Véletlen link szerkesztő</target>
+      </trans-unit>
+      <trans-unit id="4708788059379495943" datatype="html">
+        <source>Reads the photos and videos of this folder and its subfolders again</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/gallery/reindex-folder/reindex-folder.gallery.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <target>Újra beolvassa ennek a mappának és almappáinak a fotóit és videóit</target>
+      </trans-unit>
+      <trans-unit id="448460340323473777" datatype="html">
+        <source>Reindex this folder</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/gallery/reindex-folder/reindex-folder.gallery.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <target>Mappa újraindexelése</target>
+      </trans-unit>
+      <trans-unit id="7801392149388879412" datatype="html">
+        <source>Reindexing failed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/gallery/reindex-folder/reindex-folder.gallery.component.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+        <target>Az újraindexelés nem sikerült</target>
       </trans-unit>
       <trans-unit id="3200342440195656274" datatype="html">
         <source>Insert</source>
@@ -7682,7 +7766,7 @@
         <source> Wrong username or password </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/login/login.component.html</context>
-          <context context-type="linenumber">15,16</context>
+          <context context-type="linenumber">15</context>
         </context-group>
         <target> Rossz felhasználónév vagy jelszó </target>
       </trans-unit>
@@ -7714,7 +7798,7 @@
         <source>or</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/login/login.component.html</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
         <target>vagy</target>
       </trans-unit>
@@ -7733,6 +7817,14 @@
           <context context-type="linenumber">76</context>
         </context-group>
         <target>Belépés </target>
+      </trans-unit>
+      <trans-unit id="4137842974893731873" datatype="html">
+        <source>Continue without login</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/frontend/app/ui/login/login.component.html</context>
+          <context context-type="linenumber">81,82</context>
+        </context-group>
+        <target>Folytatás belépés nélkül</target>
       </trans-unit>
       <trans-unit id="2275328567992347600" datatype="html">
         <source>Page not found</source>
@@ -7934,7 +8026,7 @@
         <source>Key</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/settings/sharings-list/sharings-list.component.html</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">14,15</context>
         </context-group>
         <target>Kulcs</target>
       </trans-unit>
@@ -8363,7 +8455,7 @@
         <source>Add User </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/frontend/app/ui/settings/users/users.component.html</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">87,88</context>
         </context-group>
         <target>Felhasználó hozzáadása </target>
       </trans-unit>
