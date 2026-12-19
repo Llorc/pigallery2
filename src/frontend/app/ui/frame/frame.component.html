@@ -235,7 +235,8 @@
                       @if (isAdmin()) {
                         <li role="menuitem">
                           <a class="dropdown-item"
-                            [routerLink]="['/duplicates']">
+                            [routerLink]="['/duplicates']"
+                            title="Lists the photos and videos that seem to be in the gallery twice (same name and size, or same date and size)" i18n-title>
                             <ng-icon name="ionCopyOutline" />
                             <ng-container i18n>Duplicates</ng-container>
                           </a>
@@ -243,7 +244,7 @@
                       }
                       <li role="menuitem">
                         <div class="dropdown-item d-flex justify-content-between">
-                          <span title="key: c" i18n-title i18n>Fix navbar</span>
+                          <span title="Keeps the top bar visible while scrolling (key: c)" i18n-title i18n>Fix navbar</span>
                           <div class="form-check form-switch">
                             <input class="form-check-input"
                               type="checkbox"
