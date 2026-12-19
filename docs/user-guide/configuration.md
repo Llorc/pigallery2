@@ -1294,7 +1294,7 @@ Environmental variables:
 
 ## Supported Directory Configuration (`.pg2conf`) Files
 
-The following files can be placed in gallery directories to customize behavior (such as sorting, file upload permissions, and saved searches):
+The following files can be placed in gallery directories to customize behavior (such as sorting, file upload permissions, saved searches, and covers):
 
 | File Name | Processing Side | Description |
 | --- | --- | --- |
@@ -1310,4 +1310,5 @@ The following files can be placed in gallery directories to customize behavior (
 | `.order_descending_rating.pg2conf` | Client | Forces the directory contents to be sorted by rating in descending order. |
 | `.order_random.pg2conf` | Client | Forces the directory contents to be sorted in a random order. |
 | `.uploader.pg2conf` | Client | Whitelists the directory for file uploads. When enforced, users can only upload files to directories containing this file. |
+| `.cover.pg2conf` | Server | Sets the cover of the directory. Its first non-empty line is a photo or video of the directory or of a directory below it (e.g.: `IMG_0001.jpg` or `sub folder/IMG_0001.jpg`). If the media is not found, the cover is selected as usual. It takes effect when the directory is indexed again. |
 | `.saved_searches.pg2conf` | Server | Stores saved searches (logical albums) at the directory level. These searches survive database resets and are loaded during directory indexing. |

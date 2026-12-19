@@ -30,9 +30,18 @@ Utils.enumToArray(DirectorySortByTypes).forEach(kv => {
 export enum ServerSidePG2ConfAction {
   // Enum always starts from 1 as !!0 === false
   SAVED_SEARCH = 1,
+  // read when the cover of the directory is selected (see CoverManager), nothing to do while indexing
+  COVER = 2,
 }
+
+/**
+ * Its first non-empty line is the photo or video to use as the cover of its directory,
+ * relative to the directory (e.g.: "IMG_0001.jpg" or "sub folder/IMG_0001.jpg").
+ */
+export const COVER_PG2CONF = '.cover.pg2conf';
 
 export const ServerPG2ConfMap: Record<string, ServerSidePG2ConfAction> = {
   '.saved_searches.pg2conf': ServerSidePG2ConfAction.SAVED_SEARCH,
+  [COVER_PG2CONF]: ServerSidePG2ConfAction.COVER,
 };
 

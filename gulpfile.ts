@@ -405,6 +405,9 @@ gulp.task('generate-man', async (cb): Promise<void> => {
     if (filename === '.saved_searches.pg2conf') {
       return 'Stores saved searches (logical albums) at the directory level. These searches survive database resets and are loaded during directory indexing.';
     }
+    if (filename === '.cover.pg2conf') {
+      return 'Sets the cover of the directory. Its first non-empty line is a photo or video of the directory or of a directory below it (e.g.: `IMG_0001.jpg` or `sub folder/IMG_0001.jpg`). If the media is not found, the cover is selected as usual. It takes effect when the directory is indexed again.';
+    }
     if (filename === '.order_random.pg2conf') {
       return 'Forces the directory contents to be sorted in a random order.';
     }
@@ -420,7 +423,7 @@ gulp.task('generate-man', async (cb): Promise<void> => {
   };
 
   txt += '\n## Supported Directory Configuration (`.pg2conf`) Files\n\n';
-  txt += 'The following files can be placed in gallery directories to customize behavior (such as sorting, file upload permissions, and saved searches):\n\n';
+  txt += 'The following files can be placed in gallery directories to customize behavior (such as sorting, file upload permissions, saved searches, and covers):\n\n';
   txt += '| File Name | Processing Side | Description |\n';
   txt += '| --- | --- | --- |\n';
 

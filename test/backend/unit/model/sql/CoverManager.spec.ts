@@ -12,6 +12,13 @@ import {Utils} from '../../../../../src/common/Utils';
 import {SQLConnection} from '../../../../../src/backend/model/database/SQLConnection';
 import {ClientSortingConfig} from '../../../../../src/common/config/public/ClientConfig';
 import {ProjectedDirectoryCacheEntity} from '../../../../../src/backend/model/database/enitites/ProjectedDirectoryCacheEntity';
+import {ProjectPath} from '../../../../../src/backend/ProjectPath';
+import {COVER_PG2CONF} from '../../../../../src/common/PG2ConfMap';
+import {SessionContext} from '../../../../../src/backend/model/SessionContext';
+import {ObjectManagers} from '../../../../../src/backend/model/ObjectManagers';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
 
 const deepEqualInAnyOrder = require('deep-equal-in-any-order');
 const chai = require('chai');
@@ -212,6 +219,82 @@ describe('CoverManager', (sqlHelper: DBTestHelper) => {
           value: 'wont find it'
         } as TextSearch
       }))).to.deep.equal(null);
+  });
+
+  describe('cover chosen with ' + COVER_PG2CONF, () => {
+    let imageFolder: string;
+    let tmpFolder: string;
+    const confPath = (d: DirectoryBaseDTO) => path.join(ProjectPath.ImageFolder, d.path, d.name, COVER_PG2CONF);
+    const choose = (d: DirectoryBaseDTO, content: string) => {
+      fs.mkdirSync(path.dirname(confPath(d)), {recursive: true});
+      fs.writeFileSync(confPath(d), content, 'utf8');
+    };
+    const coverName = async (d: DirectoryBaseDTO, session = DBTestHelper.defaultSession) =>
+      (await new CoverManager().getCoverForDirectory(session, d))?.name;
+
+    before(() => {
+      imageFolder = ProjectPath.ImageFolder;
+      tmpFolder = fs.mkdtempSync(path.join(os.tmpdir(), 'pigallery2-cover-'));
+      ProjectPath.ImageFolder = tmpFolder;
+    });
+
+    after(() => {
+      ProjectPath.ImageFolder = imageFolder;
+      fs.rmSync(tmpFolder, {recursive: true, force: true});
+    });
+
+    afterEach(() => {
+      Config.MetaFile.pg2conf = true;
+      for (const d of [dir, subDir, subDir2]) {
+        fs.rmSync(confPath(d), {force: true});
+      }
+    });
+
+    it('should use the chosen photo of the directory', async () => {
+      // without the file: the best rated photo below the directory
+      expect(await coverName(dir)).to.equal(p4.name);
+      choose(subDir, pFaceLess.name);
+      expect(await coverName(subDir)).to.equal(pFaceLess.name);
+    });
+
+    it('should use a chosen photo of a subdirectory, with either separator', async () => {
+      choose(dir, subDir.name + '/' + p.name);
+      expect(await coverName(dir)).to.equal(p.name);
+      choose(dir, subDir.name + '\\' + p2.name);
+      expect(await coverName(dir)).to.equal(p2.name);
+    });
+
+    it('should read the first non-empty line, also with a BOM and Windows line endings', async () => {
+      choose(subDir, '\uFEFF\r\n  ' + v.name + '  \r\n' + p.name + '\r\n');
+      expect(await coverName(subDir)).to.equal(v.name);
+    });
+
+    it('should select the cover as usual if the chosen one is missing or invalid', async () => {
+      choose(subDir, 'not existing.jpg');
+      expect(await coverName(subDir)).to.equal(p2.name);
+      choose(subDir, '');
+      expect(await coverName(subDir)).to.equal(p2.name);
+      // outside of the directory
+      choose(subDir, '../' + subDir2.name + '/' + p4.name);
+      expect(await coverName(subDir)).to.equal(p2.name);
+      choose(subDir, path.join(tmpFolder, subDir2.path, subDir2.name, p4.name));
+      expect(await coverName(subDir)).to.equal(p2.name);
+    });
+
+    it('should not use a chosen photo the user may not see', async () => {
+      const session = new SessionContext();
+      session.user = {projectionKey: 'restricted'} as SessionContext['user'];
+      session.projectionQuery = await ObjectManagers.getInstance().SearchManager
+        .prepareAndBuildWhereQuery({type: SearchQueryTypes.file_name, value: p.name} as TextSearch);
+      choose(subDir, p2.name);
+      expect(await coverName(subDir, session)).to.equal(p.name);
+    });
+
+    it('should ignore the file if pg2conf files are disabled', async () => {
+      Config.MetaFile.pg2conf = false;
+      choose(subDir, pFaceLess.name);
+      expect(await coverName(subDir)).to.equal(p2.name);
+    });
   });
 
 });
