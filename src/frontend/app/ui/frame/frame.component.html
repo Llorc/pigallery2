@@ -68,10 +68,25 @@
               </li>
             }
             @if (account(); as user) {
-              <li class="nav-item me-2 ms-2 navbar-text d-xl-block d-none">
-                <span style="white-space: nowrap;">
-                  <ng-icon name="ionPersonOutline" class="me-1" /><span>{{ user.name }}</span>
-                </span>
+              <!-- the name of the user opens the menu of the account (the main menu keeps the logout on narrow screens) -->
+              <li class="nav-item me-2 ms-2 d-xl-block d-none">
+                <div class="btn-group" dropdown placement="bottom right" container="body">
+                  <button id="button-frame-account" dropdownToggle type="button"
+                    class="btn btn-tertiary dropdown-toggle text-nowrap"
+                    aria-controls="dropdown-frame-account">
+                    <ng-icon name="ionPersonOutline" class="me-1" /><span>{{ user.name }}</span>
+                  </button>
+                  <ul id="dropdown-frame-account" *dropdownMenu
+                    class="dropdown-menu dropdown-menu-right"
+                    role="menu" aria-labelledby="button-frame-account">
+                    <li role="menuitem">
+                      <button type="button" id="menu-account-logout" class="dropdown-item btn btn-link" (click)="logout()">
+                        <ng-icon name="ionLogOutOutline" />
+                        <ng-container i18n>Logout</ng-container>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
               </li>
               <li class="nav-item divider-vertical  d-xl-block d-none">
               </li>
@@ -302,7 +317,7 @@
                           </button>
                         </li>
                       } @else if (authenticationRequired) {
-                        <li role="menuitem">
+                        <li role="menuitem" [class.d-xl-none]="!!account()">
                           <button type="button" id="menu-logout" class="dropdown-item btn btn-link" (click)="logout()">
                             <ng-icon name="ionLogOutOutline" />
                             <ng-container i18n>Logout</ng-container>

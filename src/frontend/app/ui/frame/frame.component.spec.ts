@@ -297,6 +297,34 @@ describe('FrameComponent template', () => {
       expect(menuTexts()).not.toContain('Logout');
       expect(el.querySelector('#button-frame-account')).toBeNull();
     });
+
+    // on wide screens the name of the user opens a menu with the logout; the main menu keeps it for narrow screens
+    it('should offer the logout in the menu of the logged-in user', async () => {
+      const el = await open();
+      const logout = vi.spyOn(fixture.componentInstance, 'logout').mockResolvedValue(undefined);
+      const mainLogout = document.querySelector<HTMLElement>('#menu-logout')!;
+      expect(mainLogout.closest('li')!.classList).toContain('d-xl-none');
+      const account = el.querySelector<HTMLElement>('#button-frame-account')!;
+      expect(account.textContent).toContain('admin');
+      account.click();
+      await fixture.whenStable();
+      const item = document.querySelector<HTMLElement>('#dropdown-frame-account #menu-account-logout')!;
+      expect(item.textContent.trim()).toBe('Logout');
+      item.click();
+      expect(logout).toHaveBeenCalled();
+    });
+
+    // e.g. a sharing with a password: no account, the main menu keeps the logout on every screen
+    it('should keep the logout in the main menu without an account', async () => {
+      fixture = TestBed.createComponent(FrameComponent);
+      vi.spyOn(fixture.componentInstance, 'account').mockReturnValue(null);
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+      el.querySelector<HTMLElement>('#button-frame-menu')!.click();
+      await fixture.whenStable();
+      expect(el.querySelector('#button-frame-account')).toBeNull();
+      expect(document.querySelector<HTMLElement>('#menu-logout')!.closest('li')!.classList).not.toContain('d-xl-none');
+    });
   });
 
   it('should show the icon of an extension page in the menu, or the default one', async () => {

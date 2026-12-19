@@ -44,6 +44,7 @@ newer than the version the admin confirmed. The app hides these tags; the releas
 - All details: [#1318](https://github.com/bpatrik/pigallery2/issues/1318) and the [extension docs](https://bpatrik.github.io/pigallery2/development/extensions/)
 
 ### Look and feel
+- On wide screens, the name of the logged-in user opens a menu with "Logout" (narrow screens keep it in the main menu) [3.9.12-edge]
 - New default theme: `modern` (Settings → Gallery → Themes; `classic` is the old look): deeper colors, no tile borders, gradients behind the texts over photos and softer motion. The built-in themes (`classic`, `modern`) are always up to date and read-only in the settings; add a new theme to customize one. The look of the gallery is now set by CSS variables (e.g. `--item-radius`, `--overlay-background`), so custom themes can change it with a few lines.
 - The map looks nicer: a group of nearby photos shows one of its photos with their number (also when the map opens from a link, where photos hid each other), the map is dark in dark mode also with OpenStreetMap, and the preview of a photo fits on a phone. Flights are drawn as even arcs that go the short way around the Earth (e.g. over the Pacific), and a dot marks where a track ends
 - The mouse wheel zooms the big map smoothly instead of step by step
