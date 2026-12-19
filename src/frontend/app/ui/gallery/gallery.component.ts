@@ -23,6 +23,7 @@ import {FrameComponent} from '../frame/frame.component';
 
 import {RandomQueryBuilderGalleryComponent} from './random-query-builder/random-query-builder.gallery.component';
 import {PhotoFrameBuilderGalleryComponent} from './photo-frame-builder/photo-frame-builder.gallery.component';
+import {ReindexFolderGalleryComponent} from './reindex-folder/reindex-folder.gallery.component';
 import {GalleryNavigatorComponent} from './navigator/navigator.gallery.component';
 import {DirectoriesComponent} from './directories/directories.component';
 import {GalleryBlogComponent} from './blog/blog.gallery.component';
@@ -57,6 +58,7 @@ import {GallerySectionsComponent} from '../extension/gallery-sections/gallery-se
     FrameComponent,
     RandomQueryBuilderGalleryComponent,
     PhotoFrameBuilderGalleryComponent,
+    ReindexFolderGalleryComponent,
     GalleryNavigatorComponent,
     DirectoriesComponent,
     GalleryBlogComponent,
@@ -93,6 +95,10 @@ export class GalleryComponent implements OnInit, OnDestroy {
   public readonly showSearchBar = signal(false);
   public readonly showShare = signal(false);
   public readonly showRandomPhotoBuilder = signal(false);
+  /** 'Reindex this folder' in the Tools menu: admins, on a folder (not on a search result). */
+  public readonly showReindexFolder = computed((): boolean =>
+    !!this.contentLoader.content()?.directory &&
+    (this.authService.user()?.role ?? UserRoles.LimitedGuest) >= UserRoles.Admin);
   public blogOpen = Config.Gallery.TopBlogStartsOpen;
 
   config = Config;

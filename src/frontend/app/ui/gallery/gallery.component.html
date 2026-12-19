@@ -36,6 +36,11 @@
         <app-gallery-photo-frame-builder />
       </li>
     }
+    @if (showReindexFolder()) {
+      <li role="menuitem">
+        <app-gallery-reindex-folder />
+      </li>
+    }
   </ng-container>
 
 

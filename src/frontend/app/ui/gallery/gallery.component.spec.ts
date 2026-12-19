@@ -39,6 +39,7 @@ import {GalleryGridComponent} from './grid/grid.gallery.component';
 import {LightboxService} from './lightbox/lightbox.service';
 import {SearchResultDTO} from '../../../../common/entities/SearchResultDTO';
 import {ExtensionService} from '../extension/extension.service';
+import {UserRoles} from '../../../../common/entities/UserDTO';
 
 
 // Mock services
@@ -62,7 +63,7 @@ class MockContentService {
 }
 
 class MockAuthenticationService {
-  readonly user = signal(null);
+  readonly user = signal<{ name: string, role: UserRoles } | null>(null);
   isAuthenticated = vi.fn().mockReturnValue(true);
   canSearch = vi.fn().mockReturnValue(true);
   canDownload = vi.fn().mockReturnValue(true);
@@ -605,6 +606,17 @@ describe('GalleryComponent', () => {
       Config.RandomPhoto.enabled = false;
       await component.ngOnInit();
       expect(component.showRandomPhotoBuilder()).toBe(false);
+    });
+
+    it('should offer "Reindex this folder" to admins on a folder only', () => {
+      mockContentLoader.content.set({directory: {path: './', name: 'Lake'}} as unknown as ContentWrapperWithError);
+      expect(component.showReindexFolder()).toBe(false); // nobody logged in
+      mockAuthService.user.set({name: 'u', role: UserRoles.User});
+      expect(component.showReindexFolder()).toBe(false);
+      mockAuthService.user.set({name: 'admin', role: UserRoles.Admin});
+      expect(component.showReindexFolder()).toBe(true);
+      mockContentLoader.content.set({searchResult: {}} as unknown as ContentWrapperWithError);
+      expect(component.showReindexFolder()).toBe(false);
     });
 
     describe('sharing that prevents downloading (#1158)', () => {

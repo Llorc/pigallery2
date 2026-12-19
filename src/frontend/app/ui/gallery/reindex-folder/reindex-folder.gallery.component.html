@@ -1,0 +1,8 @@
+<button type="button" id="menu-reindex-folder" class="dropdown-item"
+  [class.disabled]="reindexing()"
+  [disabled]="reindexing()"
+  (click)="reindexFolder()"
+  title="Reads the photos and videos of this folder and its subfolders again" i18n-title>
+  <ng-icon name="ionReloadOutline" [class.reindexing]="reindexing()" />
+  <ng-container i18n>Reindex this folder</ng-container>
+</button>
