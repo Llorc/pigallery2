@@ -51,7 +51,7 @@ describe('InfoPanelPlaceComponent', () => {
         {provide: ExtensionService, useValue: {infoPanelActions, infoPanelSections}},
         // the elements of the sections never load: the slot's own spec shows them
         {provide: ExtensionModuleService, useValue: {getElement: () => new Promise(() => undefined)}},
-        {provide: AuthenticationService, useValue: {user, isAuthenticated: () => true}}
+        {provide: AuthenticationService, useValue: {user, isAuthenticated: () => true, isVisitor: () => false}}
       ]
     }).compileComponents();
     fixture = TestBed.createComponent(InfoPanelPlaceComponent);

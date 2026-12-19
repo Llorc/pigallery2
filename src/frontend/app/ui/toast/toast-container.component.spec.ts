@@ -9,6 +9,7 @@ import {AuthenticationService} from '../../model/network/authentication.service'
 class MockToastAuthenticationService {
   readonly user = signal<unknown>({name: 'admin'});
   readonly isAuthenticated = computed((): boolean => !!this.user());
+  readonly isVisitor = signal(false);
 }
 
 describe('ToastContainerComponent', () => {

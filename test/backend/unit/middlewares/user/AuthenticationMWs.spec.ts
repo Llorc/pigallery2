@@ -480,6 +480,107 @@ describe('Authentication middleware', (sqlHelper: DBTestHelper) => {
       const s = await expectAlive(toCookie(session), sharingKey);
       expect(s.stamp).to.not.equal(session.stamp);
     });
+
+    describe('anonymous browsing', async () => {
+      beforeEach(() => {
+        Config.Users.anonymousBrowsing = true;
+        Config.Users.unAuthenticatedUserRole = UserRoles.Admin;
+      });
+      afterEach(() => {
+        Config.Users.anonymousBrowsing = false;
+      });
+
+      it('is off by default', async () => {
+        await TestHelper.resetConfig();
+        Config.Users.authenticationRequired = true;
+        expect(Config.Users.anonymousBrowsing).to.be.false;
+        await expectEnded({});
+      });
+
+      it('lets a visitor in without login, at most as a user', async () => {
+        const session = await expectAlive({});
+        expect(session.context.user.id).to.be.undefined;
+        expect(session.context.user.role).to.equal(UserRoles.User);
+        // a visitor has no session of their own
+        expect(session.stamp).to.be.undefined;
+      });
+
+      it('gives the visitor a lower default role', async () => {
+        Config.Users.unAuthenticatedUserRole = UserRoles.Guest;
+        const session = await expectAlive({});
+        expect(session.context.user.role).to.equal(UserRoles.Guest);
+      });
+
+      it('keeps the session of a logged-in user', async () => {
+        await createUser('judy', UserRoles.Admin);
+        const session = await expectAlive(await login('judy'));
+        expect(session.context.user.name).to.equal('judy');
+        expect(session.context.user.role).to.equal(UserRoles.Admin);
+      });
+
+      it('makes a visitor of a user whose session ended', async () => {
+        await createUser('kim', UserRoles.Admin);
+        const loginSession = await login('kim');
+        loginSession.expires = Date.now() - 1;
+        const session = await expectAlive(loginSession);
+        expect(session.context.user.id).to.be.undefined;
+        expect(session.context.user.role).to.equal(UserRoles.User);
+      });
+
+      it('still asks for the password of a protected sharing', async () => {
+        const owner = await createUser('owner', UserRoles.Admin);
+        const sharingKey = await createSharing(owner, 'secret');
+        await expectEnded({}, sharingKey);
+      });
+
+      it('lets a visitor log in', async () => {
+        await createUser('leo', UserRoles.Admin);
+        const visitor = toCookie((await expectAlive({})));
+        const req: any = {session: visitor, sessionOptions: {}, query: {}, params: {}};
+        let err: any = 'not-called';
+        AuthenticationMWs.inverseAuthenticate(req, null!, (e?: any) => {
+          err = e;
+        });
+        expect(err).to.be.undefined;
+      });
+
+      it('lets a visitor open the pages', async () => {
+        const req: any = {session: {}, sessionOptions: {}, query: {}, params: {}};
+        await AuthenticationMWs.tryAuthenticate(req, null!, () => undefined);
+        expect(req.session.context.user.role).to.equal(UserRoles.User);
+      });
+
+      it('keeps the account-only actions from a visitor', async () => {
+        const visitor = await expectAlive({});
+        let err: any = 'not-called';
+        AuthenticationMWs.authoriseAccount({session: visitor} as any, null!, (e?: any) => {
+          err = e;
+        });
+        expect(err?.code).to.equal(ErrorCodes.NOT_AUTHORISED);
+
+        await createUser('mia');
+        const user = await expectAlive(await login('mia'));
+        err = 'not-called';
+        AuthenticationMWs.authoriseAccount({session: user} as any, null!, (e?: any) => {
+          err = e;
+        });
+        expect(err).to.be.undefined;
+      });
+
+      it('lets everyone through the account-only checks without password protection', async () => {
+        Config.Users.authenticationRequired = false;
+        try {
+          let err: any = 'not-called';
+          AuthenticationMWs.authoriseAccount({session: {context: {user: {name: 'Admin', role: UserRoles.Admin}}}} as any, null!,
+            (e?: any) => {
+              err = e;
+            });
+          expect(err).to.be.undefined;
+        } finally {
+          Config.Users.authenticationRequired = true;
+        }
+      });
+    });
   });
 
   describe('remember me', async () => {

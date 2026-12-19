@@ -22,6 +22,11 @@ export const adminGuard = (route: ActivatedRouteSnapshot, state: RouterStateSnap
   if (!authGuard(route, state)) {
     return false;
   }
+  // a visitor browsing without login logs in first
+  if (inject(AuthenticationService).isVisitor()) {
+    inject(NavigationService).toLogin(state.url).catch(console.error);
+    return false;
+  }
   if (inject(AuthenticationService).isAuthorized(UserRoles.Admin)) {
     return true;
   }

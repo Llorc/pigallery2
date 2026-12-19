@@ -75,6 +75,12 @@
                   name="action" i18n>Login
           </button>
               </div>
+              @if (isVisitor()) {
+                <div class="text-center mt-3">
+                  <button type="button" id="button-continue-as-visitor" class="btn btn-link" (click)="onContinueAsVisitor()"
+                    i18n>Continue without login</button>
+                </div>
+              }
             </form>
 
           </div>

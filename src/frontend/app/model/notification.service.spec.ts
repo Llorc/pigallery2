@@ -15,14 +15,17 @@ describe('NotificationService', () => {
     details: 'You are using the default user: "admin", password: "admin". The is a security issue. Please change the password or remove the user.'
   };
 
-  const setUp = (user: UserDTO | null, notifications: NotificationDTO[]) => {
+  const setUp = (user: UserDTO | null, notifications: NotificationDTO[], visitor = false) => {
     const getJson = vi.fn().mockResolvedValue(notifications);
     const open = vi.fn();
     TestBed.configureTestingModule({
       providers: [
         {provide: ToastService, useValue: {registerGroup: vi.fn(), open}},
         {provide: NetworkService, useValue: {getJson}},
-        {provide: AuthenticationService, useValue: {user: signal(user), isAuthenticated: () => user !== null}},
+        {
+          provide: AuthenticationService,
+          useValue: {user: signal(user), isAuthenticated: () => user !== null, isVisitor: signal(visitor)}
+        },
       ]
     });
     const service = TestBed.inject(NotificationService);
@@ -53,5 +56,12 @@ describe('NotificationService', () => {
     await Promise.resolve();
     expect(getJson).not.toHaveBeenCalled();
     expect(guest.getJson).not.toHaveBeenCalled();
+  });
+
+  it('should not ask for the notifications for a visitor browsing without login', async () => {
+    const {getJson} = setUp({name: 'User', role: UserRoles.User} as UserDTO, [defaultAdminWarning], true);
+    TestBed.tick();
+    await Promise.resolve();
+    expect(getJson).not.toHaveBeenCalled();
   });
 });

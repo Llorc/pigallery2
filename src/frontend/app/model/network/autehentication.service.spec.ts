@@ -2,7 +2,7 @@ import type {Mock} from 'vitest';
 import {signal} from '@angular/core';
 import {inject, TestBed} from '@angular/core/testing';
 import {UserService} from './user.service';
-import {UserDTO} from '../../../../common/entities/UserDTO';
+import {UserDTO, UserRoles} from '../../../../common/entities/UserDTO';
 import {LoginCredential} from '../../../../common/entities/LoginCredential';
 import {AuthenticationService} from './authentication.service';
 import {NetworkService} from './network.service';
@@ -15,6 +15,10 @@ import {Config} from '../../../../common/config/public/Config';
 class MockUserService {
   public login(): Promise<UserDTO> {
     return Promise.resolve({name: 'testUserName'} as UserDTO);
+  }
+
+  public shareLogin(): Promise<UserDTO> {
+    return Promise.resolve({name: 'Guest'} as UserDTO);
   }
 
   public async getSessionUser(): Promise<UserDTO | null> {
@@ -199,6 +203,60 @@ describe('AuthenticationService', () => {
         expect(authService.user()).toBe(null);
       }
     ));
+
+    describe('with anonymous browsing', () => {
+      const authenticationRequired = Config.Users.authenticationRequired;
+      const visitor = {name: 'User', role: UserRoles.User} as UserDTO;
+
+      beforeEach(() => {
+        Config.Users.authenticationRequired = true;
+        Config.Users.anonymousBrowsing = true;
+      });
+
+      afterEach(() => {
+        Config.Users.authenticationRequired = authenticationRequired;
+        Config.Users.anonymousBrowsing = false;
+      });
+
+      it('should become a visitor again, without the login page', inject(
+        [AuthenticationService, UserService, ShareService],
+        async (authService: AuthenticationService, userService: UserService, shareService: ShareService) => {
+          vi.spyOn(userService, 'login').mockReturnValue(Promise.resolve({id: 1, name: 'alice', role: UserRoles.Admin} as UserDTO));
+          await setUpLogout(authService, userService, shareService, null);
+          expect(authService.isVisitor()).toBe(false);
+          (userService.getSessionUser as Mock).mockReturnValue(Promise.resolve(visitor));
+          await authService.logout();
+          expect(authService.user()).toEqual(visitor);
+          expect(authService.isVisitor()).toBe(true);
+          expect(authService.isAuthenticated()).toBe(true);
+        }
+      ));
+
+      it('should become a visitor when leaving a sharing without password', inject(
+        [AuthenticationService, UserService, ShareService],
+        async (authService: AuthenticationService, userService: UserService, shareService: ShareService) => {
+          await setUpLogout(authService, userService, shareService, {sharingKey: 'key', passwordProtected: false});
+          (userService.getSessionUser as Mock).mockReturnValue(Promise.resolve(visitor));
+          await authService.logout();
+          expect(authService.isVisitor()).toBe(true);
+        }
+      ));
+
+      it('should tell a visitor from a user and a sharing guest', inject(
+        [AuthenticationService],
+        async (authService: AuthenticationService) => {
+          await new Promise(resolve => setTimeout(resolve, 0));
+          const userService = TestBed.inject(UserService);
+          vi.spyOn(userService, 'login').mockReturnValue(Promise.resolve({id: 1, name: 'alice', role: UserRoles.Admin} as UserDTO));
+          await authService.login({} as LoginCredential);
+          expect(authService.isVisitor()).toBe(false);
+          vi.spyOn(userService, 'shareLogin').mockReturnValue(Promise.resolve(
+            {name: 'Guest', role: UserRoles.LimitedGuest, usedSharingKey: 'key'} as UserDTO));
+          await authService.shareLogin('pass');
+          expect(authService.isVisitor()).toBe(false);
+        }
+      ));
+    });
 
     it('should not drop password protected sharing on logout', inject(
       [AuthenticationService, UserService, ShareService],

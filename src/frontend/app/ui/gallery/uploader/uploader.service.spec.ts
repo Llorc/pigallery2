@@ -31,6 +31,7 @@ class MockContentLoaderService {
 class MockAuthenticationService {
   readonly user = signal({name: 'admin', role: UserRoles.Admin});
   readonly isAuthenticated = computed((): boolean => !!this.user());
+  readonly isVisitor = computed((): boolean => false);
   isAuthorized(role: UserRoles): boolean {
     return this.user().role >= role;
   }

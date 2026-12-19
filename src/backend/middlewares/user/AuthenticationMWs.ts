@@ -40,6 +40,9 @@ export class AuthenticationMWs {
       if (user) {
         await AuthenticationMWs.startSession(req, user);
       }
+      if (typeof req.session.context === 'undefined' && Config.Users.anonymousBrowsing === true) {
+        await AuthenticationMWs.startVisitorSession(req);
+      }
       // eslint-disable-next-line no-empty
     } catch {
     }
@@ -72,6 +75,16 @@ export class AuthenticationMWs {
       user = await AuthenticationMWs.getSharingUser(req);
     } catch {
       // no sharing user, handled below
+    }
+
+    // without a sharing key, a visitor browses without login; a password protected sharing still asks for its password
+    if (!user && Config.Users.anonymousBrowsing === true && !AuthenticationMWs.getSharingKey(req)) {
+      try {
+        await AuthenticationMWs.startVisitorSession(req);
+      } catch (err) {
+        return next(new ErrorDTO(ErrorCodes.INTERNAL, null, err));
+      }
+      return next();
     }
 
     // no sharing user yet (eg.: its password protected)
@@ -245,6 +258,21 @@ export class AuthenticationMWs {
     };
   }
 
+  /**
+   * With password protection, only logged-in users (e.g.: to create a sharing), not visitors browsing without login.
+   * Without password protection, everyone is the same user without id, so it lets them through.
+   */
+  public static authoriseAccount(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): void {
+    if (Config.Users.authenticationRequired !== false && typeof req.session.context?.user?.id !== 'number') {
+      return next(new ErrorDTO(ErrorCodes.NOT_AUTHORISED));
+    }
+    return next();
+  }
+
   public static async shareLogin(
     req: Request,
     res: Response,
@@ -290,7 +318,7 @@ export class AuthenticationMWs {
     res: Response,
     next: NextFunction
   ): void {
-    if (typeof req.session.context?.user !== 'undefined') {
+    if (typeof req.session.context?.user !== 'undefined' && !AuthenticationMWs.isVisitorSession(req)) {
       return next(new ErrorDTO(ErrorCodes.ALREADY_AUTHENTICATED));
     }
     return next();
@@ -406,6 +434,23 @@ export class AuthenticationMWs {
     req.session.stamp = await sm.getSessionStamp(sessionUser);
     req.session.rememberMe = rememberMe;
     AuthenticationMWs.extendSession(req);
+  }
+
+  /**
+   * A visitor browsing without login (see Users.anonymousBrowsing). It has no session of its own:
+   * no stamp, so it is not restored, but built again on every request.
+   */
+  private static async startVisitorSession(req: Request): Promise<void> {
+    const user = ObjectManagers.getInstance().UserManager.getUnAuthenticatedUser();
+    req.session.context = await ObjectManagers.getInstance().SessionManager.buildContext(user);
+    delete req.session.stamp;
+    delete req.session.rememberMe;
+  }
+
+  private static isVisitorSession(req: Request): boolean {
+    return Config.Users.authenticationRequired === true &&
+      Config.Users.anonymousBrowsing === true &&
+      !req.session.stamp;
   }
 
   /**

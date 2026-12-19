@@ -1,6 +1,6 @@
 import {NavigationLinkTypes, ThemeModes} from '../../../../common/config/Enums';
 import '../../../../common/config/public/Config';
-import {TestBed} from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {NO_ERRORS_SCHEMA, signal} from '@angular/core';
 import {provideRouter} from '@angular/router';
 import {FrameComponent} from './frame.component';
@@ -33,6 +33,7 @@ describe('FrameComponent', () => {
   let url: ReturnType<typeof signal<string>>;
   let originalLinks: NavigationLinkConfig[];
   const extensionPages = signal<ClientExtensionPage[]>([]);
+  const visitor = signal(false);
 
   const searchQuery = {
     type: SearchQueryTypes.keyword,
@@ -62,6 +63,7 @@ describe('FrameComponent', () => {
           provide: AuthenticationService, useValue: {
             user: signal<UserDTO>({name: 'admin', role: UserRoles.Admin} as UserDTO),
             isAdmin: signal(true),
+            isVisitor: visitor,
             isAuthorized: (): boolean => true // an admin
           }
         },
@@ -212,9 +214,11 @@ describe('FrameComponent', () => {
 
 describe('FrameComponent template', () => {
   let pages: Record<string, Partial<ClientExtensionPage>>;
+  const visitor = signal(false);
 
   beforeEach(() => {
     pages = {};
+    visitor.set(false);
     // the constructor asks for it; it needs window.matchMedia, which jsdom lacks
     vi.spyOn(DeviceHelper, 'isTouchDevice').mockReturnValue(false);
     TestBed.configureTestingModule({
@@ -224,6 +228,7 @@ describe('FrameComponent template', () => {
           provide: AuthenticationService, useValue: {
             user: signal<UserDTO>({name: 'admin', role: UserRoles.Admin} as UserDTO),
             isAdmin: signal(true),
+            isVisitor: visitor,
             isAuthorized: (): boolean => true // an admin
           }
         },
@@ -256,6 +261,42 @@ describe('FrameComponent template', () => {
     expect(menu.getAttribute('aria-hidden')).toBeNull();
     expect(menu.style.display).not.toBe('none');
     expect(menu.querySelector('app-gallery-search')).not.toBeNull();
+  });
+
+  describe('login and logout', () => {
+    let fixture: ComponentFixture<FrameComponent>;
+    // the menu opens in the body
+    afterEach(() => fixture.destroy());
+
+    const open = async (): Promise<HTMLElement> => {
+      fixture = TestBed.createComponent(FrameComponent);
+      fixture.componentRef.setInput('showShare', true);
+      await fixture.whenStable();
+      (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#button-frame-menu')!.click();
+      await fixture.whenStable();
+      return fixture.nativeElement as HTMLElement;
+    };
+    const menuTexts = (): string[] =>
+      [...document.querySelectorAll<HTMLElement>('#dropdown-frame-menu .dropdown-item')].map(i => i.textContent.trim());
+
+    it('should show the logged-in user with the logout and the share button', async () => {
+      const el = await open();
+      expect(el.textContent).toContain('admin');
+      expect(el.querySelector('#button-frame-login')).toBeNull();
+      expect(el.querySelector('app-gallery-share')).not.toBeNull();
+      expect(menuTexts()).toContain('Logout');
+      expect(document.querySelector('#menu-login')).toBeNull();
+    });
+
+    it('should offer the login to a visitor browsing without login, without the share button', async () => {
+      visitor.set(true);
+      const el = await open();
+      expect(el.querySelector('#button-frame-login')).not.toBeNull();
+      expect(el.querySelector('app-gallery-share')).toBeNull();
+      expect(document.querySelector('#menu-login')).not.toBeNull();
+      expect(menuTexts()).not.toContain('Logout');
+      expect(el.querySelector('#button-frame-account')).toBeNull();
+    });
   });
 
   it('should show the icon of an extension page in the menu, or the default one', async () => {
@@ -298,6 +339,7 @@ describe('FrameComponent notification badge', () => {
           provide: AuthenticationService, useValue: {
             user: signal<UserDTO>(user),
             isAdmin: signal(role >= UserRoles.Admin),
+            isVisitor: signal(false),
             isAuthenticated: (): boolean => true,
             isAuthorized: (r: UserRoles): boolean => role >= r
           }

@@ -175,10 +175,24 @@ export class UserManager {
     return ret;
   }
 
+  /**
+   * Requests without login get a user: when password protection is off, or with anonymous browsing.
+   */
+  hasUnAuthenticatedUser(): boolean {
+    return Config.Users.authenticationRequired === false || Config.Users.anonymousBrowsing === true;
+  }
+
+  /**
+   * The user of requests without login. With anonymous browsing it is at most a User:
+   * a visitor should not manage the gallery.
+   */
   getUnAuthenticatedUser(): UserDTO {
+    const role = Config.Users.authenticationRequired === false
+      ? Config.Users.unAuthenticatedUserRole
+      : Math.min(Config.Users.unAuthenticatedUserRole, UserRoles.User);
     return {
-      name: UserRoles[Config.Users.unAuthenticatedUserRole],
-      role: Config.Users.unAuthenticatedUserRole,
+      name: UserRoles[role],
+      role,
     } as UserDTO;
   }
 }

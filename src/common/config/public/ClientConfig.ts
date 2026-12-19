@@ -1928,13 +1928,24 @@ export class ClientUserConfig {
   authenticationRequired: boolean = true;
 
   @ConfigProperty({
+    type: 'boolean',
+    tags: {
+      name: $localize`Browsing without login`,
+      uiResetNeeded: {server: true},
+      relevant: (c: ClientUserConfig) => c.authenticationRequired === true
+    },
+    description: $localize`Visitors can browse the gallery without login, with the default user right (at most User). Users log in to get their own right.`,
+  })
+  anonymousBrowsing: boolean = false;
+
+  @ConfigProperty({
     type: UserRoles, tags: {
       name: $localize`Default user right`,
       priority: ConfigPriority.advanced,
       uiResetNeeded: {server: true},
-      relevant: (c: ClientUserConfig) => c.authenticationRequired === false
+      relevant: (c: ClientUserConfig) => c.authenticationRequired === false || c.anonymousBrowsing === true
     },
-    description: $localize`Default user right when password protection is disabled.`,
+    description: $localize`Default user right when password protection is disabled, or of visitors browsing without login (at most User for them).`,
   })
   unAuthenticatedUserRole: UserRoles = UserRoles.Admin;
 

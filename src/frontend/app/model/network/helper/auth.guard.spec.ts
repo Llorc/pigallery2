@@ -8,11 +8,13 @@ import {UserRoles} from '../../../../../common/entities/UserDTO';
 
 describe('adminGuard', () => {
   let role: UserRoles | null;
+  let visitor: boolean;
   let navigation: { toLogin: ReturnType<typeof vi.fn>, toGallery: ReturnType<typeof vi.fn> };
   let toast: { open: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
     role = UserRoles.Admin;
+    visitor = false;
     navigation = {toLogin: vi.fn().mockResolvedValue(true), toGallery: vi.fn().mockResolvedValue(true)};
     toast = {open: vi.fn()};
     TestBed.configureTestingModule({
@@ -20,7 +22,8 @@ describe('adminGuard', () => {
         {
           provide: AuthenticationService, useValue: {
             isAuthenticated: (): boolean => role !== null,
-            isAuthorized: (r: UserRoles): boolean => role !== null && role >= r
+            isAuthorized: (r: UserRoles): boolean => role !== null && role >= r,
+            isVisitor: (): boolean => visitor
           }
         },
         {provide: NavigationService, useValue: navigation},
@@ -50,5 +53,13 @@ describe('adminGuard', () => {
     expect(navigation.toLogin).not.toHaveBeenCalled();
     expect(navigation.toGallery).toHaveBeenCalled();
     expect(toast.open).toHaveBeenCalledWith(expect.objectContaining({type: 'warning'}));
+  });
+
+  it('should send a visitor browsing without login to the login, back to the admin page after it', () => {
+    role = UserRoles.User;
+    visitor = true;
+    expect(run()).toBe(false);
+    expect(navigation.toLogin).toHaveBeenCalledWith('/admin');
+    expect(toast.open).not.toHaveBeenCalled();
   });
 });

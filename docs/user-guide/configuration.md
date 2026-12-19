@@ -45,7 +45,8 @@ App CLI options:
   --Server-Log-file                                                         If set, the app also writes its log to this file (absolute or relative to the app's folder), e.g. for Fail2Ban. Lines have an ISO timestamp and no colours. Above 10 MB the file is renamed to .1 and a new one is started. Leave it empty to only log to the console. (default: '')
   --Server-Log-logServerTiming                                              If enabled, the app adds "Server-Timing" http header to the response. (default: false)
   --Users-authenticationRequired                                            Enables user management with login to password protect the gallery. (default: true)
-  --Users-unAuthenticatedUserRole                                           Default user right when password protection is disabled. (default: 'Admin')
+  --Users-anonymousBrowsing                                                 Visitors can browse the gallery without login, with the default user right (at most User). Users log in to get their own right. (default: false)
+  --Users-unAuthenticatedUserRole                                           Default user right when password protection is disabled, or of visitors browsing without login (at most User for them). (default: 'Admin')
   --Users-oidc-enabled                                                       (default: false)
   --Users-oidc-displayName                                                  Shown on the login button (client-visible). (default: '')
   --Users-oidc-issuerUrl                                                    OIDC provider Issuer URL (default: '')
@@ -238,7 +239,8 @@ Environmental variables:
   Server-Log-file                                                       If set, the app also writes its log to this file (absolute or relative to the app's folder), e.g. for Fail2Ban. Lines have an ISO timestamp and no colours. Above 10 MB the file is renamed to .1 and a new one is started. Leave it empty to only log to the console. (default: '')
   Server-Log-logServerTiming                                            If enabled, the app adds "Server-Timing" http header to the response. (default: false)
   Users-authenticationRequired                                          Enables user management with login to password protect the gallery. (default: true)
-  Users-unAuthenticatedUserRole                                         Default user right when password protection is disabled. (default: 'Admin')
+  Users-anonymousBrowsing                                               Visitors can browse the gallery without login, with the default user right (at most User). Users log in to get their own right. (default: false)
+  Users-unAuthenticatedUserRole                                         Default user right when password protection is disabled, or of visitors browsing without login (at most User for them). (default: 'Admin')
   Users-oidc-enabled                                                     (default: false)
   Users-oidc-displayName                                                Shown on the login button (client-visible). (default: '')
   Users-oidc-issuerUrl                                                  OIDC provider Issuer URL (default: '')
@@ -464,7 +466,9 @@ Environmental variables:
     "Users": {
         "//[authenticationRequired]": "Enables user management with login to password protect the gallery.",
         "authenticationRequired": true,
-        "//[unAuthenticatedUserRole]": "Default user right when password protection is disabled.",
+        "//[anonymousBrowsing]": "Visitors can browse the gallery without login, with the default user right (at most User). Users log in to get their own right.",
+        "anonymousBrowsing": false,
+        "//[unAuthenticatedUserRole]": "Default user right when password protection is disabled, or of visitors browsing without login (at most User for them).",
         "unAuthenticatedUserRole": "Admin",
         "//[oidc]": "Setup SSO with external authentication apps like Authentik or Authelia",
         "oidc": {

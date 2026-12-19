@@ -10,7 +10,7 @@ import {ExtensionService} from '../ui/extension/extension.service';
 
 @Injectable({providedIn: 'root'})
 export class NavigationService {
-  private static readonly RETURN_URL = 'returnUrl';
+  public static readonly RETURN_URL = 'returnUrl';
   // shown without changing the address bar: it keeps the link, and a reload checks the link again
   public static readonly INVALID_SHARING_URL = '/invalidSharing';
   private router = inject(Router);

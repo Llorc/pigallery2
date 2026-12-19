@@ -6,6 +6,7 @@ import {AuthenticationService} from '../../model/network/authentication.service'
 class MockToastAuthenticationService {
   readonly user = signal<unknown>({name: 'admin'});
   readonly isAuthenticated = computed((): boolean => !!this.user());
+  readonly isVisitor = signal(false);
 }
 
 describe('ToastService', () => {
@@ -93,5 +94,16 @@ describe('ToastService', () => {
     expect(service.toasts().map((t) => t.text)).toEqual(['Session ended']);
     service.open({type: 'warning', text: 'Logged out', showLoggedOut: true});
     expect(service.toasts().map((t) => t.text)).toEqual(['Session ended', 'Logged out']);
+  });
+
+  // with anonymous browsing, a logout makes a visitor: the toasts of the user (e.g.: admin notifications) are not for them
+  it('should drop the toasts of the user when they become a visitor', () => {
+    service.open({type: 'error', text: 'Using default admin user!'});
+    TestBed.tick();
+    auth.isVisitor.set(true);
+    TestBed.tick();
+    expect(service.toasts().length).toBe(0);
+    service.open({type: 'info', text: 'Hello'});
+    expect(service.toasts().map((t) => t.text)).toEqual(['Hello']);
   });
 });

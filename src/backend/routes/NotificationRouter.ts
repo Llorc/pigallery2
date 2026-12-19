@@ -17,6 +17,7 @@ export class NotificationRouter {
         Config.Server.apiPath + '/notifications',
         AuthenticationMWs.authenticate,
         AuthenticationMWs.authorise(UserRoles.User),
+        AuthenticationMWs.authoriseAccount,
         VersionMWs.injectGalleryVersion,
         NotificationMWs.list,
         ServerTimingMWs.addServerTiming,

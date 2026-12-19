@@ -48,7 +48,9 @@ export class AppComponent implements OnInit {
         return;
       }
       const authenticated = this.authenticationService.isAuthenticated();
-      untracked(() => this.redirect(authenticated)?.catch(console.error));
+      // a visitor browsing without login stays on the login page they opened, logging in takes them further
+      const visitor = this.authenticationService.isVisitor();
+      untracked(() => this.redirect(authenticated, visitor)?.catch(console.error));
     });
   }
 
@@ -56,12 +58,12 @@ export class AppComponent implements OnInit {
     this.title.setTitle(Config.Server.applicationTitle);
   }
 
-  private redirect(authenticated: boolean): Promise<boolean> | undefined {
+  private redirect(authenticated: boolean, visitor: boolean): Promise<boolean> | undefined {
     if (this.navigation.isErrorPage()) { //stay on the error page, do not auto navigate
       return;
     }
     if (authenticated) {
-      if (this.navigation.isLoginPage()) {
+      if (this.navigation.isLoginPage() && !visitor) {
         return this.navigation.toAfterLogin();
       }
     } else {

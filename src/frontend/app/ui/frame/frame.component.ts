@@ -2,7 +2,7 @@ import {NavigationLinkTypes, ScrollUpModes, ThemeModes} from '../../../../common
 import { Component, ElementRef, ViewEncapsulation, computed, inject, input, viewChild } from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {AuthenticationService} from '../../model/network/authentication.service';
-import {UserRoles} from '../../../../common/entities/UserDTO';
+import {UserDTO, UserRoles} from '../../../../common/entities/UserDTO';
 import {Config} from '../../../../common/config/public/Config';
 import {NotificationService} from '../../model/notification.service';
 import {QueryService} from '../../model/query.service';
@@ -79,6 +79,13 @@ export class FrameComponent {
   public readonly user = this.authService.user;
   public readonly isAdmin = this.authService.isAdmin;
   public readonly authenticationRequired = Config.Users.authenticationRequired;
+  public readonly isVisitor = this.authService.isVisitor;
+  // the logged-in user, shown with its name and the logout (not a visitor browsing without login)
+  public readonly account = computed((): UserDTO | null =>
+    this.authenticationRequired && !this.isVisitor() ? this.user() : null
+  );
+  // a sharing belongs to its creator, so a visitor can't share
+  public readonly canShare = computed((): boolean => this.showShare() && !this.isVisitor());
   public readonly title = Config.Server.applicationTitle;
   public readonly navbarLinks = Config.Gallery.NavBar.links;
   public readonly NavigationLinkTypes = NavigationLinkTypes;
@@ -171,8 +178,17 @@ export class FrameComponent {
     return false;
   }
 
-  logout(): void {
-    this.authService.logout();
+  async logout(): Promise<void> {
+    await this.authService.logout();
+    // a visitor again: back to the start page, the current one may be for users only (e.g.: the admin page)
+    if (this.isVisitor()) {
+      await this.navigationService.toDefault();
+    }
+  }
+
+  async login(): Promise<void> {
+    // the login takes the visitor back to this page
+    await this.navigationService.toLogin(this.navigationService.url());
   }
 
   onScroll(): void {

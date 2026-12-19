@@ -85,9 +85,9 @@ export class ToastService {
   private nextId = 0;
 
   constructor() {
-    // e.g. no toasts left on the login page after a logout
+    // e.g. no toasts left on the login page after a logout, or for the visitor that the user becomes with anonymous browsing
     effect(() => {
-      if (!this.authService.isAuthenticated()) {
+      if (!this.authService.isAuthenticated() || this.authService.isVisitor()) {
         untracked(() => this.clear(true));
       }
     });

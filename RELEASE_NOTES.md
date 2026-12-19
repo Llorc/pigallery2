@@ -68,6 +68,7 @@ newer than the version the admin confirmed. The app hides these tags; the releas
 - `Server.Log.logServerTiming` also shows the total time, the number of listed photos and videos, the time and size of the JSON, and the time a folder waits for its covers and for indexing
 
 ### Other new features
+- Browsing without login: with password protection on, visitors can browse the gallery without an account (at most as a User, they can't share), while users still log in from the menu to get their own rights, e.g. to manage the gallery as an admin. Turn it on with "Browsing without login" in the user settings [3.9.12-edge]
 - Search for only the photos or only the videos with `type:photo` and `type:video`, e.g. `person:John and type:video`. It is also in the query builder ("Type"), and works in saved searches and in the allow and block queries of users, by @cat101 in [#1438](https://github.com/bpatrik/pigallery2/pull/1438)
 - The title of a photo (e.g. set in digiKam or Lightroom) is searchable: a plain search finds it, and `title:` searches titles only, by @cat101 in [#1162](https://github.com/bpatrik/pigallery2/pull/1162)
 - JPEG XL (`.jxl`) photos are supported, if the libvips of your install can read them (PiGallery2 checks this at startup) [#1135](https://github.com/bpatrik/pigallery2/issues/1135)

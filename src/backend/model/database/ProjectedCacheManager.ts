@@ -18,7 +18,6 @@ import {MediaEntity} from './enitites/MediaEntity';
 import {sqlBelowDirectory} from './enitites/EntityUtils';
 import {AlbumBaseEntity} from './enitites/album/AlbumBaseEntity';
 import {SearchQueryDTO} from '../../../common/entities/SearchQueryDTO';
-import {Config} from '../../../common/config/private/Config';
 import {ProjectedPersonCacheEntity} from './enitites/person/ProjectedPersonCacheEntity';
 import {NotificationManager} from '../NotifocationManager';
 
@@ -58,8 +57,8 @@ export class ProjectedCacheManager implements IObjectManager {
     // SessionManager.NOTHING_PROJECTION_KEY is left out on purpose: its cache only has zero counts and no covers,
     // so it can be deleted any time and is cheap to calculate again
 
-    // Unauthenticated session when authentication is disabled
-    if (Config.Users.authenticationRequired === false) {
+    // Unauthenticated session when authentication is disabled, or of visitors browsing without login
+    if (ObjectManagers.getInstance().UserManager.hasUnAuthenticatedUser()) {
       try {
         const user = ObjectManagers.getInstance().UserManager.getUnAuthenticatedUser();
         activeKeys.add(sm.getProjectionKeyForUser(user));

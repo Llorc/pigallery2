@@ -32,6 +32,7 @@ export class LoginComponent implements OnInit {
   private readonly passwordInput = viewChild<ElementRef<HTMLInputElement>>('passwordInput');
   title: string;
   readonly inProgress = signal(false);
+  readonly isVisitor = this.authService.isVisitor;
   oidcEnabled = false;
   oidcDisplayName = 'OpenID login';
   // set by the server when the OIDC login failed (#1422)
@@ -47,7 +48,10 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.authService.isAuthenticated()) {
+    // a visitor browsing without login comes here to log in (with the page to return to);
+    // without that page (e.g.: the start url '/' leads here) they browse the gallery
+    if (this.authService.isAuthenticated() &&
+      (!this.authService.isVisitor() || !this.route.snapshot.queryParamMap.has(NavigationService.RETURN_URL))) {
       this.navigation.toAfterLogin().catch(console.error);
     }
   }
@@ -68,6 +72,11 @@ export class LoginComponent implements OnInit {
     }
 
     this.inProgress.set(false);
+  }
+
+  onContinueAsVisitor(): void {
+    // back to the page the visitor came from
+    this.navigation.toAfterLogin().catch(console.error);
   }
 
   onLoginWithOIDC(): void {

@@ -229,6 +229,10 @@ export class SessionManager {
     // List all users and build a session context for each
     const users = await ObjectManagers.getInstance().UserManager.find({});
     const sessions: SessionContext[] = [];
+    // visitors browsing without login
+    if (ObjectManagers.getInstance().UserManager.hasUnAuthenticatedUser()) {
+      sessions.push(await this.buildContext(ObjectManagers.getInstance().UserManager.getUnAuthenticatedUser()));
+    }
     for (const u of users as unknown as SessionUser[]) {
       try {
         const ctx = await this.buildContext(u);

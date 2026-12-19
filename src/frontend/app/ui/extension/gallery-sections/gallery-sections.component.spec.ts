@@ -40,7 +40,7 @@ describe('GallerySectionsComponent', () => {
       imports: [GallerySectionsComponent],
       providers: [
         {provide: ContentLoaderService, useValue: {content}},
-        {provide: AuthenticationService, useValue: {user, isAuthenticated: () => true}},
+        {provide: AuthenticationService, useValue: {user, isAuthenticated: () => true, isVisitor: () => false}},
         {provide: ExtensionService, useValue: {gallerySections}},
         // the elements never load: the slot's own spec shows them
         {provide: ExtensionModuleService, useValue: {getElement: () => new Promise(() => undefined)}}

@@ -21,6 +21,12 @@ export class AuthenticationService {
   // the user logged out (not: the session ended), so the login page does not take them back to where they were
   public loggedOutByUser = false;
   public readonly isAdmin = computed((): boolean => this.isAuthorized(UserRoles.Admin));
+  // a visitor browsing without login (Users.anonymousBrowsing): no account of their own, they can log in
+  public readonly isVisitor = computed((): boolean => {
+    const user = this.user();
+    return AuthenticationService.anonymousBrowsing() && !!user &&
+      typeof user.id !== 'number' && !user.usedSharingKey;
+  });
 
   constructor() {
     const networkService = inject(NetworkService);
@@ -100,15 +106,39 @@ export class AuthenticationService {
         // There is no login for this sharing (anyone with the link is logged in),
         // so logging out leaves the sharing and goes to the normal login.
         this.shareService.dropSharing();
-        this.currentUser.set(null);
+        await this.toVisitorOrLoggedOut();
         return;
       }
+    }
+    if (!this.shareService.isSharing()) {
+      await this.toVisitorOrLoggedOut();
+      return;
     }
     this.currentUser.set(null);
     // even on logout try to get sharing user if it's a sharing
     if (this.shareService.isSharing() && reason !== ErrorCodes.NOT_AUTHENTICATED_SHARING) {
       await this.getSessionUser();
     }
+  }
+
+  /**
+   * With anonymous browsing, the user becomes a visitor (without going through the login page), otherwise nobody.
+   */
+  private async toVisitorOrLoggedOut(): Promise<void> {
+    if (!AuthenticationService.anonymousBrowsing()) {
+      this.currentUser.set(null);
+      return;
+    }
+    try {
+      this.currentUser.set(await this.userService.getSessionUser());
+    } catch (error) {
+      console.error(error);
+      this.currentUser.set(null);
+    }
+  }
+
+  private static anonymousBrowsing(): boolean {
+    return Config.Users.authenticationRequired === true && Config.Users.anonymousBrowsing === true;
   }
 
   private async getSessionUser(): Promise<void> {

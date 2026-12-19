@@ -68,6 +68,7 @@ class MockAuthenticationService {
   canDownload = vi.fn().mockReturnValue(true);
   isAuthorized = vi.fn().mockReturnValue(true);
   isAdmin = vi.fn().mockReturnValue(false);
+  readonly isVisitor = signal(false);
   logout = vi.fn(); // Also add logout method if needed
 }
 

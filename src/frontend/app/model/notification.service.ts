@@ -42,6 +42,8 @@ export class NotificationService {
     if (
         user &&
         this.authService.isAuthenticated() &&
+        // the server notifications are for the users of the gallery, not for visitors browsing without login
+        !this.authService.isVisitor() &&
         (!this.lastUser ||
             this.lastUser.id !== user.id) &&
         user.role >= UserRoles.User
