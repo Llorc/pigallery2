@@ -15,7 +15,6 @@ import {ExtensionDecorator} from '../extension/events/ExtensionDecorator';
 import {SessionContext} from '../SessionContext';
 import {ProjectedDirectoryCacheEntity} from './enitites/ProjectedDirectoryCacheEntity';
 import {SortByTypes} from '../../../common/entities/SortingMethods';
-import {COVER_PG2CONF} from '../../../common/PG2ConfMap';
 import {ProjectPath} from '../../ProjectPath';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -140,53 +139,69 @@ export class CoverManager {
   }
 
   /**
-   * The cover chosen with the .cover.pg2conf file of the directory (see COVER_PG2CONF).
-   * Null if there is no such file, or its media is not indexed or not visible in the session:
+   * An empty file named '.' + name + '.cover' in a directory chooses its cover (e.g.: '.IMG_0001.jpg.cover'):
+   * the name is a photo or video of the directory, or a subdirectory, whose cover is used then.
+   */
+  public static readonly COVER_MARKER = /^\.(.+)\.cover$/;
+
+  /**
+   * The cover chosen with a cover marker file in the directory (see COVER_MARKER).
+   * Null if there is no marker, or what it names is not indexed or not visible in the session:
    * then the cover is selected as usual.
    */
   private async getChosenCoverForDirectory(
     session: SessionContext,
     dir: { name: string; path: string; }
   ): Promise<CoverPhotoDTOWithID | null> {
-    if (Config.MetaFile.pg2conf !== true) {
-      return null;
-    }
-    const confPath = path.join(ProjectPath.ImageFolder, dir.path, dir.name, COVER_PG2CONF);
-    let content: string;
+    const dirPath = path.join(ProjectPath.ImageFolder, dir.path, dir.name);
+    let names: string[];
     try {
-      content = await fs.promises.readFile(confPath, 'utf8');
+      names = (await fs.promises.readdir(dirPath))
+        .map(f => CoverManager.COVER_MARKER.exec(f)?.[1])
+        .filter((n): n is string => !!n)
+        .sort();
     } catch {
-      return null; // no cover chosen for this directory
+      return null; // the directory is gone, nothing to choose from
     }
-    const line = content.replace(/^\uFEFF/, '') // Windows editors may add a BOM
-      .split(/\r?\n/).map(l => l.trim()).find(l => l.length > 0);
-    if (!line) {
+    if (names.length === 0) {
       return null;
     }
-    // accept both separators, the file can be written on another OS than the one running the app
-    const relative = path.normalize(line.replace(/[\\/]/g, path.sep));
-    if (path.isAbsolute(relative) || relative === '..' || relative.startsWith('..' + path.sep)) {
-      Logger.warn(LOG_TAG, 'The cover has to be in the directory or below it, ignoring ' + confPath + ': ' + line);
-      return null;
+    if (names.length > 1) {
+      Logger.warn(LOG_TAG, 'Several cover markers in ' + dirPath + ', using the first one: .' + names[0] + '.cover');
     }
-    const mediaDir = DiskManager.normalizeDirPath(path.join(dir.path, dir.name, path.dirname(relative)));
+    const name = names[0];
     const connection = await SQLConnection.getConnection();
     const query = connection
       .getRepository(MediaEntity)
       .createQueryBuilder('media')
       .innerJoin('media.directory', 'directory')
       .select(['media.name', 'media.id', ...CoverManager.DIRECTORY_SELECT])
-      .where('media.name = :name', {name: path.basename(relative)})
-      .andWhere('directory.name = :dirName', {dirName: DiskManager.dirName(mediaDir)})
-      .andWhere('directory.path = :dirPath', {dirPath: DiskManager.pathFromRelativeDirName(mediaDir)});
+      .where('media.name = :name', {name})
+      .andWhere('directory.name = :dirName', {dirName: dir.name})
+      .andWhere('directory.path = :dirPath', {dirPath: dir.path});
     if (session.projectionQuery) {
       query.andWhere(session.projectionQuery);
     }
-    const cover = await query.limit(1).getOne();
-    if (!cover && !session.projectionQuery) {
-      Logger.warn(LOG_TAG, 'Cover of ' + confPath + ' not found (is it indexed?): ' + line);
+    const media = await query.limit(1).getOne();
+    if (media) {
+      return media;
     }
-    return cover;
+    // a subdirectory: its cover (chosen or not) becomes the cover of this directory
+    const subDir = await connection
+      .getRepository(DirectoryEntity)
+      .createQueryBuilder('directory')
+      .select(['directory.id', ...CoverManager.DIRECTORY_SELECT])
+      .where('directory.name = :name', {name})
+      .andWhere('directory.path = :dirPath', {dirPath: DiskManager.pathFromParent(dir)})
+      .getOne();
+    if (subDir) {
+      return await this.getCoverForDirectory(session, subDir);
+    }
+    if (!session.projectionQuery) {
+      Logger.warn(LOG_TAG, 'The cover marker .' + name + '.cover of ' + dirPath +
+        ' names no indexed photo, video or subdirectory, selecting the cover as usual');
+    }
+    return null;
   }
 
   @ExtensionDecorator(e => e.gallery.CoverManager.getCoverForDirectory)

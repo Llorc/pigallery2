@@ -70,6 +70,7 @@ newer than the version the admin confirmed. The app hides these tags; the releas
 - `Server.Log.logServerTiming` also shows the total time, the number of listed photos and videos, the time and size of the JSON, and the time a folder waits for its covers and for indexing
 
 ### Other new features
+- Choose the cover of a folder with an empty file named `.` + name + `.cover` in it, e.g. `.IMG_0001.jpg.cover` for a photo of the folder, or `.2012 Holidays.cover` to use the cover of a subfolder [4.0.0-rc.1-edge]
 - Admins can reindex the shown folder and its subfolders with "Reindex this folder" in the Tools menu of a folder, e.g. after a photo was changed in place (a change that does not touch the date of the folder). It starts the Indexing job with its `folder` option [3.9.12-edge]
 - Browsing without login: with password protection on, visitors can browse the gallery without an account (at most as a User, they can't share), while users still log in from the menu to get their own rights, e.g. to manage the gallery as an admin. Turn it on with "Browsing without login" in the user settings [3.9.12-edge]
 - Search for only the photos or only the videos with `type:photo` and `type:video`, e.g. `person:John and type:video`. It is also in the query builder ("Type"), and works in saved searches and in the allow and block queries of users, by @cat101 in [#1438](https://github.com/bpatrik/pigallery2/pull/1438)
